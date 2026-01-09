@@ -1,0 +1,26 @@
+[project]
+name = "bonbid-hie-unet"
+version = "0.1.0"
+description = "U-Net-based lesion segmentation for BONBID-HIE"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "CC BY-NC-ND 2.5 (dataset); code under MIT" }
+
+dependencies = [
+  "matplotlib>=3.7",
+  "nibabel>=5.2",
+  "numpy>=1.24",
+  "pyyaml>=6.0",
+  "scikit-image>=0.22",
+  "torch>=2.2",
+  "tqdm>=4.66",
+]
+
+[project.optional-dependencies]
+cpu = [
+  "torch>=2.2",
+]
+
+[build-system]
+requires = ["hatchling>=1.24"]
+build-backend = "hatchling.build"

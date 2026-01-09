@@ -1,0 +1,38 @@
+project:
+  name: bonbid-hie-unet
+  seed: 42
+
+data:
+  root: data/bonbid-hie
+  images_dir: images
+  masks_dir: masks
+  image_ext: .nii.gz
+  mask_ext: .nii.gz
+  image_size: [256, 256]
+  normalization: zscore
+  min_lesion_pixels: 5
+  oversample_factor: 3
+
+training:
+  batch_size: 8
+  num_epochs: 30
+  learning_rate: 0.0003
+  num_workers: 2
+
+model:
+  in_channels: 1
+  base_channels: 32
+  out_channels: 1
+
+loss:
+  name: dice
+  smooth: 1.0
+
+metrics:
+  threshold: 0.5
+
+outputs:
+  artifacts_dir: artifacts
+  reports_dir: reports
+  overlays_dir: outputs/overlays
+  best_model_name: best_model.pth
